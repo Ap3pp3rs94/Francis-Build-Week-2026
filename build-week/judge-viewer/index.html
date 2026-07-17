@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Francis Execution Flight Recorder</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">FRANCIS / BUILD WEEK 2026</p>
+          <h1>Execution<br />Flight Recorder</h1>
+          <p class="thesis">Run once. Deny replay. Remove the runtime. Keep the proof.</p>
+        </div>
+        <div class="hero-status" aria-live="polite">
+          <span id="overall-dot" class="status-dot neutral"></span>
+          <div>
+            <span class="status-label">Bundle status</span>
+            <strong id="overall-status">NO BUNDLE LOADED</strong>
+          </div>
+        </div>
+      </header>
+
+      <section id="drop-zone" class="drop-zone">
+        <input id="bundle-input" type="file" accept="application/json,.json" />
+        <label for="bundle-input">
+          <span class="drop-kicker">LOAD FROZEN EVIDENCE</span>
+          <strong>Drop final-proof-bundle.json</strong>
+          <small>Local-only. Nothing is uploaded or persisted.</small>
+        </label>
+      </section>
+
+      <section class="metrics" aria-label="Proof summary">
+        <article><span>Authority</span><strong id="metric-authority">—</strong></article>
+        <article><span>Useful result</span><strong id="metric-result">—</strong></article>
+        <article><span>Replay</span><strong id="metric-replay">—</strong></article>
+        <article><span>Containers left</span><strong id="metric-containers">—</strong></article>
+      </section>
+
+      <section class="timeline" aria-label="Execution lifecycle">
+        <article class="stage" data-stage="authority">
+          <span class="stage-index">01</span>
+          <div><span class="stage-state">WAITING</span><h2>Exact authority</h2><p id="authority-detail">One actor, one scope, one consumable lease.</p></div>
+        </article>
+        <article class="stage" data-stage="isolation">
+          <span class="stage-index">02</span>
+          <div><span class="stage-state">WAITING</span><h2>Isolated runtime</h2><p id="isolation-detail">Fixed identity, no network, non-root, bounded execution.</p></div>
+        </article>
+        <article class="stage" data-stage="result">
+          <span class="stage-index">03</span>
+          <div><span class="stage-state">WAITING</span><h2>Verified work</h2><p id="result-detail">Useful output must survive independent recomputation.</p></div>
+        </article>
+        <article class="stage" data-stage="cleanup">
+          <span class="stage-index">04</span>
+          <div><span class="stage-state">WAITING</span><h2>Exact cleanup</h2><p id="cleanup-detail">The proof-owned runtime must be absent.</p></div>
+        </article>
+        <article class="stage" data-stage="replay">
+          <span class="stage-index">05</span>
+          <div><span class="stage-state">WAITING</span><h2>Replay denied</h2><p id="replay-detail">Consumed authority must have zero second effect.</p></div>
+        </article>
+      </section>
+
+      <section class="evidence-grid">
+        <article class="panel">
+          <div class="panel-heading"><div><span class="panel-kicker">IDENTITY</span><h2>Cross-namespace correlation</h2></div><span id="identity-badge" class="badge neutral">UNVERIFIED</span></div>
+          <dl>
+            <div><dt>Host PID</dt><dd id="host-pid">—</dd></div>
+            <div><dt>Container PID</dt><dd id="namespace-pid">—</dd></div>
+            <div><dt>Parent PID</dt><dd id="parent-pid">—</dd></div>
+            <div><dt>Image</dt><dd id="image-id">—</dd></div>
+          </dl>
+        </article>
+        <article class="panel">
+          <div class="panel-heading"><div><span class="panel-kicker">RECEIPTS</span><h2>Exact-byte verification</h2></div><span id="receipt-badge" class="badge neutral">0 / 0</span></div>
+          <div id="receipt-list" class="receipt-list"><p class="empty">No receipt bytes loaded.</p></div>
+        </article>
+      </section>
+
+      <section class="panel limitations-panel">
+        <div class="panel-heading"><div><span class="panel-kicker">TRUTH BOUNDARY</span><h2>What this proof does not claim</h2></div></div>
+        <ul id="limitations"><li>No bundle loaded. No success state is being simulated.</li></ul>
+      </section>
+
+      <section id="failure-panel" class="failure-panel" hidden>
+        <span>FAIL CLOSED</span>
+        <strong id="failure-message"></strong>
+      </section>
+
+      <footer>
+        <span>Local read-only verifier</span>
+        <span id="candidate-sha">Candidate —</span>
+        <span>This view checks structure and hashes; source authenticity depends on the authorized export.</span>
+      </footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

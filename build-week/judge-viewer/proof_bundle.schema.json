@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://francis.local/schemas/build-week-proof-bundle-v1.json",
+  "title": "Francis Build Week Proof Bundle v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "candidate",
+    "run",
+    "authority",
+    "isolation",
+    "receipts",
+    "limitations"
+  ],
+  "properties": {
+    "schema": {
+      "const": "francis.build_week.proof_bundle.v1"
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["head_sha", "ci", "codeql"],
+      "properties": {
+        "head_sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "ci": {"const": "success"},
+        "codeql": {"const": "success"}
+      }
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["run_id", "operation", "useful_output", "synthetic_input"],
+      "properties": {
+        "run_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "operation": {"const": "tenant_work_briefing"},
+        "useful_output": {"type": "string", "minLength": 1, "maxLength": 256},
+        "synthetic_input": {"const": true}
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lease_id", "scope", "consumed", "replay"],
+      "properties": {
+        "lease_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "scope": {"const": "managed_copies.container_isolation.execute"},
+        "consumed": {"const": true},
+        "replay": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ok", "error"],
+          "properties": {
+            "ok": {"const": false},
+            "error": {"const": "api_permission_denied"}
+          }
+        }
+      }
+    },
+    "isolation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "container_id",
+        "image_id",
+        "network_mode",
+        "non_root",
+        "read_only_rootfs",
+        "cap_drop",
+        "host_pid",
+        "namespace_pid",
+        "namespace_parent_pid",
+        "identity_correlated",
+        "containers_remaining"
+      ],
+      "properties": {
+        "container_id": {"type": "string", "minLength": 12, "maxLength": 128},
+        "image_id": {"type": "string", "minLength": 12, "maxLength": 128},
+        "network_mode": {"const": "none"},
+        "non_root": {"const": true},
+        "read_only_rootfs": {"const": true},
+        "cap_drop": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {"type": "string"},
+          "contains": {"const": "ALL"}
+        },
+        "host_pid": {"type": "integer", "minimum": 1},
+        "namespace_pid": {"const": 1},
+        "namespace_parent_pid": {"const": 0},
+        "identity_correlated": {"const": true},
+        "containers_remaining": {"const": 0}
+      }
+    },
+    "receipts": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "sha256", "content_json"],
+        "properties": {
+          "kind": {"type": "string", "minLength": 1, "maxLength": 64},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "content_json": {"type": "string", "minLength": 2, "maxLength": 262144}
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {"type": "string", "minLength": 1, "maxLength": 512}
+    }
+  }
+}
