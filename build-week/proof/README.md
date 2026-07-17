@@ -1,22 +1,27 @@
-# Final proof bundle gate
+# Final proof bundle
 
-`final-proof-bundle.json` is intentionally absent.
+`final-proof-bundle.json` was deterministically exported from the authorized
+real Docker proof `mciso2-20260717T220607Z-r5`.
 
-It may be added only after ATLAS exports it from the final authorized real Docker
-proof and confirms all of the following:
+Bundle SHA-256:
 
-- exact submitted repository head;
-- terminal CI and CodeQL success for that head;
-- exact real proof run ID;
-- consumed one-run authority;
-- useful `tenant_work_briefing` output;
-- correlated host and container namespace identities;
-- ready and cleanup receipt bytes and SHA-256 values;
-- governed public replay denial;
-- zero proof containers remaining;
-- unrelated containers and live Orb state unchanged;
-- redaction of usernames, full local paths, credentials, tokens, internal denial
-  reasons, and unrelated private state; and
-- final bundle SHA-256 recorded in `BUILD_WEEK.md`.
+```text
+61da4adddf43b820e6c51adb49e2733b38cd2feb8b2e5d86da232e56595097b6
+```
 
-Do not hand-author, backfill, or infer a passing bundle.
+The exporter confirmed the original Francis candidate head and terminal CI and
+CodeQL, exact run lineage, consumed one-run authority and public replay denial,
+useful output, correlated host/container namespace identities, exact cleanup,
+zero remaining proof containers, and receipt-byte SHA-256 equality. Embedded
+records contain no username, full local path, credential marker, token, or
+internal denial reason.
+
+Run the independent verifier from the judge repository root:
+
+```powershell
+python .\build-week\judge-viewer\verify_proof_bundle.py `
+  .\build-week\proof\final-proof-bundle.json
+```
+
+The proof remains a bounded synthetic local pilot. It is not evidence of a
+production multi-tenant deployment or Stage 18 closure.

@@ -8,6 +8,8 @@
 - **Primary Codex Session ID:** `019f3cd6-9636-7dc3-9a56-0477c43f3a75`
 - **Pre-event baseline:** `e3733f7cf8cc10c388c182aa65261436a38b9bb0`
 - **Candidate freeze:** `fe987d85d2cbac84495b9b7ef023c59785d53313`
+- **Final proof run:** `mciso2-20260717T220607Z-r5`
+- **Final proof bundle SHA-256:** `61da4adddf43b820e6c51adb49e2733b38cd2feb8b2e5d86da232e56595097b6`
 - **Canonical project:** Francis, represented in full by this repository
 - **Submitted capability:** the event-window governed managed-copy execution
   vertical described below
@@ -102,8 +104,8 @@ govern whether that work may execute.
 
 ### 1. Verify the frozen proof bundle
 
-The final bundle will be exported from the authorized real proof—not written by
-hand—and stored at:
+The final bundle was deterministically exported from the authorized real proof,
+not written by hand, and is stored at:
 
 ```text
 build-week/proof/final-proof-bundle.json

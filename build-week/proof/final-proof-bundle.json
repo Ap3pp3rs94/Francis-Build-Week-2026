@@ -1,0 +1,71 @@
+{
+  "authority": {
+    "consumed": true,
+    "lease_id": "lease-mciso2-20260717T220607Z-r5",
+    "replay": {
+      "error": "api_permission_denied",
+      "ok": false
+    },
+    "scope": "managed_copies.container_isolation.execute"
+  },
+  "candidate": {
+    "ci": "success",
+    "codeql": "success",
+    "head_sha": "fe987d85d2cbac84495b9b7ef023c59785d53313"
+  },
+  "isolation": {
+    "cap_drop": [
+      "ALL"
+    ],
+    "container_id": "3e21ac2bc4c41556c85b689dc1bfa77bf55c9b1a4100553f6bacef258895d169",
+    "containers_remaining": 0,
+    "host_pid": 84276,
+    "identity_correlated": true,
+    "image_id": "sha256:a044cbe719d0c748cafdc91fff1f740df55ee3c3fb145e15c8678bbb8bbb65d5",
+    "namespace_parent_pid": 0,
+    "namespace_pid": 1,
+    "network_mode": "none",
+    "non_root": true,
+    "read_only_rootfs": true
+  },
+  "limitations": [
+    "Bounded local pilot with synthetic input; not a production multi-tenant deployment.",
+    "No persistent actor authority, credential access, external network action, or live Orb mutation.",
+    "The bundle verifier proves internal structure and receipt-byte integrity, not independent host authenticity.",
+    "Stage 18 remains open; this proof does not claim full Francis or production readiness."
+  ],
+  "receipts": [
+    {
+      "content_json": "{\"copy_id\":\"managed_copy_aaaaaaaaaaaaaaaa\",\"fixture_runtime\":false,\"kind\":\"francis.stage18.managed_copies.runtime_handshake\",\"parent_pid\":0,\"pid\":1,\"pilot_run_id\":\"mciso2-20260717T220607Z-r5\",\"runtime_identity\":\"stage18_managed_copy_runtime_v1\",\"runtime_nonce_hash\":\"78089f306051b1059751ff46e519a82df7c45bd9c827ace27ccba51977b65c3a\",\"tenant_key\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+      "kind": "handshake",
+      "sha256": "bd159fa9c997c73b3c9d3c88526ec883148f959775c1c2bb6c38f909a5350548"
+    },
+    {
+      "content_json": "{\"copy_id\":\"managed_copy_aaaaaaaaaaaaaaaa\",\"fixture_runtime\":false,\"input_fingerprint\":\"17778abbca3c56a0995bed6d1e30c59a1028f38f0fa643b3f1d9ec145a6e2fc3\",\"kind\":\"francis.stage18.managed_copies.runtime_operation_receipt\",\"operation\":\"tenant_work_briefing\",\"output_fingerprint\":\"7d978986950c4a5b9e1603b9ac84f17a9894107244aa281813431e927c52de6e\",\"pilot_run_id\":\"mciso2-20260717T220607Z-r5\",\"receipt_fingerprint\":\"9865664f3645723c92510311718cd1f43dfad75767447dbe99e045e993fc0178\",\"recorded_at_unix_ms\":1784326005437,\"runtime_nonce_hash\":\"78089f306051b1059751ff46e519a82df7c45bd9c827ace27ccba51977b65c3a\",\"status\":\"completed\",\"tenant_key\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+      "kind": "operation",
+      "sha256": "0478e9bb53a942c10dfda6ca3949a352de5b4bfcd6c072fbf14eacbfdaa9991d"
+    },
+    {
+      "content_json": "{\"contract\":\"stage18_managed_copy_work_briefing_output_v1\",\"input_fingerprint\":\"17778abbca3c56a0995bed6d1e30c59a1028f38f0fa643b3f1d9ec145a6e2fc3\",\"item_count\":3,\"next_action\":{\"id\":\"pilot-001\",\"priority\":\"critical\",\"status\":\"open\",\"title\":\"Verify governed managed-copy runtime lifecycle\"},\"output_fingerprint\":\"7d978986950c4a5b9e1603b9ac84f17a9894107244aa281813431e927c52de6e\",\"priority_counts\":{\"critical\":1,\"high\":1,\"low\":0,\"normal\":1},\"status_counts\":{\"blocked\":0,\"done\":1,\"open\":2}}",
+      "kind": "briefing",
+      "sha256": "5865875d5be1b4c965853b92008a2c3ead21c446344bb14f91773041cc472ace"
+    },
+    {
+      "content_json": "{\"actor\":\"stage18.container-test\",\"approval_id\":\"container-isolation-approval-1\",\"bounded_cross_tenant_mount_denial\":true,\"container_host_pid\":84276,\"container_id\":\"3e21ac2bc4c41556c85b689dc1bfa77bf55c9b1a4100553f6bacef258895d169\",\"container_name\":\"francis-mciso-mciso2-20260717t220607z-r5\",\"contract\":\"stage18_managed_copy_docker_isolation_v2\",\"controller_verifier_fingerprint\":\"925638cff01e22bb24bf74a9952310131d5f7abe067a7f403293e2f7c94f6073\",\"copy_id\":\"managed_copy_aaaaaaaaaaaaaaaa\",\"cross_tenant_production_isolation_proven\":false,\"descriptor_fingerprint\":\"0c711614619fbac7a2e5fd4c1dd897bf93e30892b0066ed7d31210b005ed1423\",\"event\":\"ready\",\"evidence_class\":\"isolated_non_fixture_francis_runtime\",\"fixture_only\":false,\"handshake_fingerprint\":\"bd159fa9c997c73b3c9d3c88526ec883148f959775c1c2bb6c38f909a5350548\",\"heartbeat_fingerprint\":\"e898f1cee10462dae8db48715f54e911d0582e7d3a22b307a28c007491badedc\",\"image_id\":\"sha256:a044cbe719d0c748cafdc91fff1f740df55ee3c3fb145e15c8678bbb8bbb65d5\",\"image_platform_digest\":\"sha256:a044cbe719d0c748cafdc91fff1f740df55ee3c3fb145e15c8678bbb8bbb65d5\",\"kind\":\"francis.stage18.managed_copies.container_isolation_ready_receipt\",\"lease_id\":\"lease-mciso2-20260717T220607Z-r5\",\"mount_set_fingerprint\":\"aa786c6151c6632ca23d9d7c5cbeb7868ff6c25dafc7851c3c761aa9e33cbb31\",\"operation_receipt_fingerprint\":\"9865664f3645723c92510311718cd1f43dfad75767447dbe99e045e993fc0178\",\"output_fingerprint\":\"7d978986950c4a5b9e1603b9ac84f17a9894107244aa281813431e927c52de6e\",\"proof_run_id\":\"mciso2-20260717T220607Z-r5\",\"receipt_fingerprint\":\"796eafe8e90d524431a762662a2022eb66aa976daf70a8dcc361a578ecde89c9\",\"receipt_id\":\"mcir_ready_4d0fd163be23acc0ba7a8412\",\"recorded_at_unix_ms\":1784326005565,\"runtime_gate_ready\":false,\"runtime_namespace_parent_pid\":0,\"runtime_namespace_pid\":1,\"runtime_start_approval_id\":\"runtime-start-approval-1\",\"security_profile_fingerprint\":\"de0978975f2f09b4de91ee8d727d545834b85f23c3ca00ee4a7ab094b1eabcb9\",\"stage18_ready\":false,\"tenant_key\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"trace_id\":\"trace-mciso-1\"}\n",
+      "kind": "ready",
+      "sha256": "52575ae1a7f1083566941661996731a0184f25350473a2a075e91461bec63f8c"
+    },
+    {
+      "content_json": "{\"actor\":\"stage18.container-test\",\"approval_id\":\"container-isolation-approval-1\",\"container_id\":\"3e21ac2bc4c41556c85b689dc1bfa77bf55c9b1a4100553f6bacef258895d169\",\"container_name\":\"francis-mciso-mciso2-20260717t220607z-r5\",\"contract\":\"stage18_managed_copy_docker_isolation_v2\",\"copy_id\":\"managed_copy_aaaaaaaaaaaaaaaa\",\"descriptor_fingerprint\":\"0c711614619fbac7a2e5fd4c1dd897bf93e30892b0066ed7d31210b005ed1423\",\"event\":\"cleanup\",\"kind\":\"francis.stage18.managed_copies.container_isolation_cleanup_receipt\",\"lease_id\":\"lease-mciso2-20260717T220607Z-r5\",\"proof_run_id\":\"mciso2-20260717T220607Z-r5\",\"receipt_fingerprint\":\"8d4b4e3ca58fed6ddd2afac1626dd24ecd5ffc9ef8acb5c5a81e3b42046f30d7\",\"receipt_id\":\"mcir_cleanup_a1c72352e581c02f63881214\",\"recorded_at_unix_ms\":1784326008835,\"runtime_start_approval_id\":\"runtime-start-approval-1\",\"status\":\"removed\",\"tenant_key\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"trace_id\":\"trace-mciso-1\"}\n",
+      "kind": "cleanup",
+      "sha256": "54196ab02d676e677df8d98e60f5d33fea69d8c141820f55fc0b087c3b12b1b7"
+    }
+  ],
+  "run": {
+    "operation": "tenant_work_briefing",
+    "run_id": "mciso2-20260717T220607Z-r5",
+    "synthetic_input": true,
+    "useful_output": "pilot-001"
+  },
+  "schema": "francis.build_week.proof_bundle.v1"
+}
