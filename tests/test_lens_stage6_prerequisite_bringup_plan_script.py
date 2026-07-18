@@ -28,6 +28,14 @@ _STAGE6_RUNTIME_STOP_MODES = (
 )
 
 
+def _live_stage6_desktop_tests_enabled() -> bool:
+    return os.environ.get(_LIVE_STAGE6_DESKTOP_TESTS_ENV, "").strip() == "1"
+
+
+def _is_hosted_windows_ci() -> bool:
+    return platform.system() == "Windows" and os.environ.get("GITHUB_ACTIONS") == "true"
+
+
 def _powershell() -> str:
     exe = shutil.which("powershell") or shutil.which("pwsh")
     if not exe:
@@ -38,11 +46,13 @@ def _powershell() -> str:
 def _skip_live_stage6_execution_if_not_windows() -> None:
     if platform.system() != "Windows":
         pytest.skip("Live Stage 6 prerequisite execution proof is Windows-hosted.")
+    if _is_hosted_windows_ci() and not _live_stage6_desktop_tests_enabled():
+        pytest.skip(
+            "Live Stage 6 desktop execution requires an interactive Windows session; "
+            f"set {_LIVE_STAGE6_DESKTOP_TESTS_ENV}=1 only on an explicitly opted-in runner."
+        )
     canonical_data_dir = Path(__file__).resolve().parents[1] / "data"
-    if (
-        os.environ.get(_LIVE_STAGE6_DESKTOP_TESTS_ENV, "").strip() != "1"
-        and _count_stage6_runtime_processes(canonical_data_dir) > 0
-    ):
+    if not _live_stage6_desktop_tests_enabled() and _count_stage6_runtime_processes(canonical_data_dir) > 0:
         pytest.skip(
             "Canonical Stage 6 runtime is already active; live desktop tests would open or stop real Orb surfaces. "
             f"Set {_LIVE_STAGE6_DESKTOP_TESTS_ENV}=1 to opt in."
@@ -244,6 +254,27 @@ def test_lens_stage6_prerequisite_bringup_xfails_nested_ci_headless_tray_start(
         _xfail_ci_headless_overlay_execution(proc)
 
 
+def test_lens_stage6_prerequisite_bringup_skips_hosted_windows_live_execution_without_opt_in(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.delenv(_LIVE_STAGE6_DESKTOP_TESTS_ENV, raising=False)
+    monkeypatch.setattr(platform, "system", lambda: "Windows")
+
+    with pytest.raises(pytest.skip.Exception):
+        _skip_live_stage6_execution_if_not_windows()
+
+
+def test_lens_stage6_prerequisite_bringup_allows_explicit_hosted_windows_live_execution(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setenv(_LIVE_STAGE6_DESKTOP_TESTS_ENV, "1")
+    monkeypatch.setattr(platform, "system", lambda: "Windows")
+
+    _skip_live_stage6_execution_if_not_windows()
+
+
 def _run_lens_runtime_script(script_name: str, *args: str) -> None:
     try:
         subprocess.run(
@@ -382,6 +413,8 @@ def _stop_stage6_live_runtime_leases(data_dir: Path) -> None:
 def _cleanup_stage6_live_runtime_leases(tmp_path: Path) -> Iterator[None]:
     yield
     if platform.system() != "Windows":
+        return
+    if _is_hosted_windows_ci() and not _live_stage6_desktop_tests_enabled():
         return
     data_dir = tmp_path / "data"
     if not data_dir.exists():

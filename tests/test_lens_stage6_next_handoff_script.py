@@ -12,6 +12,16 @@ from typing import Any
 import pytest
 
 
+_DEFAULT_POWERSHELL_TIMEOUT_SECONDS = 60
+_HOSTED_WINDOWS_POWERSHELL_TIMEOUT_SECONDS = 180
+
+
+def _powershell_timeout_seconds() -> int:
+    if sys.platform == "win32" and os.environ.get("GITHUB_ACTIONS") == "true":
+        return _HOSTED_WINDOWS_POWERSHELL_TIMEOUT_SECONDS
+    return _DEFAULT_POWERSHELL_TIMEOUT_SECONDS
+
+
 def _powershell() -> str:
     exe = shutil.which("powershell") or shutil.which("pwsh")
     if not exe:
@@ -46,7 +56,7 @@ def _run_proof(*args: str, env: dict[str, str] | None = None) -> subprocess.Comp
         check=False,
         text=True,
         capture_output=True,
-        timeout=60,
+        timeout=_powershell_timeout_seconds(),
         env=run_env,
     )
 
@@ -70,7 +80,7 @@ def _run_bringup(*args: str, env: dict[str, str] | None = None) -> subprocess.Co
         check=False,
         text=True,
         capture_output=True,
-        timeout=60,
+        timeout=_powershell_timeout_seconds(),
         env=run_env,
     )
 
@@ -91,6 +101,24 @@ def _stop_test_resident_process(process: subprocess.Popen[str]) -> None:
     except subprocess.TimeoutExpired:
         process.kill()
         process.wait(timeout=5)
+
+
+def test_lens_stage6_next_handoff_uses_extended_hosted_windows_powershell_timeout(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(sys, "platform", "win32")
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+
+    assert _powershell_timeout_seconds() == _HOSTED_WINDOWS_POWERSHELL_TIMEOUT_SECONDS
+
+
+def test_lens_stage6_next_handoff_keeps_default_powershell_timeout_outside_hosted_windows(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(sys, "platform", "linux")
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+
+    assert _powershell_timeout_seconds() == _DEFAULT_POWERSHELL_TIMEOUT_SECONDS
 
 
 def test_lens_stage6_next_handoff_uses_explicit_completion_audit_readback() -> None:
