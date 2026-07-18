@@ -9,6 +9,7 @@
 - **Canonical Francis repository:** https://github.com/Ap3pp3rs94/Francis
 - **Entrant:** Austin Peppers — individual entrant
 - **Demo URL:** https://youtu.be/nhlO5QBUh5w
+- **Interactive proof:** https://ap3pp3rs94.github.io/Francis-Build-Week-2026/judge-viewer/
 - **Primary Codex Session ID:** `019f3cd6-9636-7dc3-9a56-0477c43f3a75`
 
 ## Entrant and contributor disclosure
@@ -125,10 +126,17 @@ GPT-5.6 is used as build intelligence, not as hidden runtime authority. Francis'
 governance layer remains deterministic and fail-closed; model reasoning proposes
 work, while explicit code contracts decide whether execution is permitted.
 
-The submission must include primary `/feedback` Session ID
-`019f3cd6-9636-7dc3-9a56-0477c43f3a75` and one brief video shot of the actual
-Codex task showing GPT-5.6 and the real diagnostic turn. Redact local or sensitive
-content first.
+Austin made the product and authority decisions: local-first execution,
+consumable permission instead of ambient access, useful-work verification rather
+than a start-only demo, exact cleanup ownership, public denial redaction, and the
+decision not to claim Stage 18 closure. Codex accelerated the repository
+reconstruction, bounded implementation, reviews, diagnostics, tests, and
+exact-head evidence needed to realize and challenge those decisions.
+
+The submission includes primary `/feedback` Session ID
+`019f3cd6-9636-7dc3-9a56-0477c43f3a75`. The video names Codex and GPT-5.6 and
+shows the two measured Docker failures that tightened the final contracts; the
+repository and session provide the inspectable implementation record.
 
 ## Technical architecture
 
@@ -195,20 +203,54 @@ Its default state is explicitly `NO BUNDLE LOADED`.
 
 ### Potential Impact
 
+The first user is a technical founder managing several AI agents alongside
+sensitive local work. Their recurring job is concrete: authorize one bounded
+agent task against the right local tenant, verify the useful result, remove the
+runtime, prevent the authority from being reused, and retain proof they can
+inspect later. Francis demonstrates that exact lifecycle rather than asking the
+judge to extrapolate from a chat or an unrestricted tool call.
+
 Every useful agent platform eventually needs a defensible answer to five
 questions: who acted, what were they allowed to do, what actually ran, what did
 it change, and can that authority be used again? Francis turns those questions
-into enforceable local contracts and receipts that can underlie coding agents,
-automation, sensitive local work, and future operator systems.
+into enforceable local contracts and receipts for coding agents, automation,
+sensitive local work, and future operator systems.
 
 ### Quality of Idea
 
 The category bet is that the next leap in agent usefulness will not come only
 from more model capability. It will come from making capability governable
-enough to trust. Francis aims to be that operating layer without becoming a
-sovereign actor over the user.
+enough to trust. Francis is not just a model router, sandbox, agent loop, or log:
+the novel unit is a consumable authority lifecycle that joins exact permission,
+cross-boundary identity, useful-work verification, cleanup, denial, and receipts
+into one operator-legible contract. Francis aims to be that operating layer
+without becoming a sovereign actor over the user.
 
 ## Suggested final Devpost closing
 
 Most demos ask you to watch what an agent can do. Francis asks you to watch what
 it is *not allowed to do twice*.
+
+## Devpost testing instructions
+
+No account, paid service, Docker rebuild, or local install is required for the
+judge path.
+
+1. Open <https://ap3pp3rs94.github.io/Francis-Build-Week-2026/judge-viewer/>.
+2. Select **LOAD OFFICIAL FROZEN PROOF**.
+3. Confirm `OFFICIAL PROOF VERIFIED`, `ONE RUN`, useful result `pilot-001`, replay
+   `DENIED`, containers left `0`, cross-namespace identity `CORRELATED`, and all
+   five receipt hashes matched.
+
+The viewer is read-only. It makes one credential-free same-origin read, binds the
+bundle's exact bytes to the published SHA-256, persists nothing, and grants no
+runtime authority. For an independent CLI check, clone the public repository and
+run:
+
+```powershell
+python .\build-week\judge-viewer\verify_proof_bundle.py `
+  .\build-week\proof\final-proof-bundle.json
+```
+
+Primary Codex `/feedback` Session ID:
+`019f3cd6-9636-7dc3-9a56-0477c43f3a75`.

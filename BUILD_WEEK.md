@@ -6,6 +6,7 @@
 - **Track:** Developer Tools
 - **Tagline:** AI agents can act. Francis makes them prove they were allowed.
 - **Demo video:** [Francis: Run Once. Prove Everything.](https://youtu.be/nhlO5QBUh5w)
+- **One-click proof:** [Execution Flight Recorder](https://ap3pp3rs94.github.io/Francis-Build-Week-2026/judge-viewer/)
 - **Primary Codex Session ID:** `019f3cd6-9636-7dc3-9a56-0477c43f3a75`
 - **Pre-event baseline:** `e3733f7cf8cc10c388c182aa65261436a38b9bb0`
 - **Candidate freeze:** `fe987d85d2cbac84495b9b7ef023c59785d53313`
@@ -41,6 +42,8 @@ LEASE REPLAY -> API PERMISSION DENIED
 The memorable result is:
 
 > **USEFUL WORK -> REPLAY DENIED -> CONTAINER GONE -> RECEIPT REMAINS**
+
+![Official proof verified in the Execution Flight Recorder](build-week/assets/francis-flight-recorder-proof.png)
 
 ## Why the full Francis repository is here
 
@@ -101,6 +104,14 @@ intelligence; it does not become hidden runtime authority. Model output proposes
 work. Deterministic code, exact approvals, identity, isolation, and receipts
 govern whether that work may execute.
 
+Austin retained the key product and engineering decisions: keep Francis
+local-first, make authority consumable rather than ambient, require a useful
+result rather than a container-start demo, preserve denial redaction, protect
+unrelated runtimes, and leave Stage 18 open when the wider evidence gates were
+not met. Codex accelerated repository reconstruction, implementation, focused
+review, real-Docker diagnosis, regression coverage, and exact-head validation;
+it did not choose the authority boundary or promote the capability by itself.
+
 ## Judge test path
 
 ### 1. Verify the frozen proof bundle
@@ -131,16 +142,29 @@ PASS receipt hashes
 
 ### 2. Open the Execution Flight Recorder
 
-```powershell
-python -m http.server 8787 --directory .\build-week\judge-viewer
+Hosted, zero-install path:
+
+```text
+https://ap3pp3rs94.github.io/Francis-Build-Week-2026/judge-viewer/
 ```
 
-Open `http://127.0.0.1:8787`, then drop
-`build-week/proof/final-proof-bundle.json` into the page.
+Select **LOAD OFFICIAL FROZEN PROOF**. The page reads only the exact same-origin
+submitted bundle, requires its published SHA-256, and performs the lifecycle and
+receipt checks locally in the browser.
 
-The browser viewer makes no network calls, persists nothing, grants no authority,
-and mutates no state. It begins at `NO BUNDLE LOADED`; no fake passing bundle is
-included.
+Local path:
+
+```powershell
+python -m http.server 8787 --directory .\build-week
+```
+
+Open `http://127.0.0.1:8787/judge-viewer/`, then select the official-proof button
+or drop `build-week/proof/final-proof-bundle.json` into the manual target.
+
+The hosted official path makes one same-origin request with credentials omitted.
+It makes no external requests, persists nothing, grants no authority, and mutates
+no proof state. It begins at `NO BUNDLE LOADED`; no fake passing bundle is
+embedded.
 
 ### 3. Run the verifier's fail-closed tests
 

@@ -4,18 +4,36 @@ This is a dependency-free, read-only viewer for the final Build Week proof
 bundle. It does not run Francis, start Docker, grant authority, or mutate proof
 state. It validates a frozen bundle and makes the lifecycle legible to a judge.
 
-## Run
+## Instant judge path
+
+Open the hosted viewer:
+
+```text
+https://ap3pp3rs94.github.io/Francis-Build-Week-2026/judge-viewer/
+```
+
+Select **LOAD OFFICIAL FROZEN PROOF**. The viewer makes one credential-free,
+same-origin read of `proof/final-proof-bundle.json`, requires the exact published
+bundle SHA-256, and then runs the lifecycle and receipt checks in the browser.
+No proof state is written or persisted.
+
+## Run locally
 
 From the judge repository root:
 
 ```powershell
-python -m http.server 8787 --directory .\build-week\judge-viewer
+python -m http.server 8787 --directory .\build-week
 ```
 
-Open `http://127.0.0.1:8787`, then drop the final proof bundle into the page.
+Open `http://127.0.0.1:8787/judge-viewer/`, then select the official-proof button
+or drop a local bundle into the manual verification target.
 
-The viewer does not include sample success data. Its default state is visibly
-`NO BUNDLE LOADED` so a screenshot cannot be mistaken for runtime evidence.
+The viewer does not embed sample success data. Its default state is visibly
+`NO BUNDLE LOADED`. The official path becomes green only after the exact hosted
+bundle bytes match SHA-256
+`61da4adddf43b820e6c51adb49e2733b38cd2feb8b2e5d86da232e56595097b6`
+and every verifier check passes. Manual bundles remain explicitly source
+unverified even when they pass internal structure and receipt checks.
 
 ## Command-line verification
 
@@ -49,8 +67,8 @@ Docker, GitHub, or the original host. Authenticity still depends on exporting
 the bundle from the authorized Francis proof path and publishing its bundle hash
 with the submitted commit.
 
-## Finalization gate
+## Published evidence
 
-The final redacted bundle must be exported from the authorized Francis proof
-path, conform to `proof_bundle.schema.json`, pass both verifier surfaces, and
-have its final SHA-256 recorded. A passing bundle must never be hand-authored.
+The final redacted bundle was deterministically exported from the authorized
+Francis proof path, conforms to `proof_bundle.schema.json`, passes both verifier
+surfaces, and has its exact SHA-256 bound above. It was not hand-authored.

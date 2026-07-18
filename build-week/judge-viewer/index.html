@@ -4,6 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <link rel="icon" href="data:," />
     <title>Francis Execution Flight Recorder</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -24,12 +30,30 @@
         </div>
       </header>
 
+      <section class="official-loader" aria-labelledby="official-proof-heading">
+        <div>
+          <span class="drop-kicker">OFFICIAL SUBMISSION EVIDENCE</span>
+          <h2 id="official-proof-heading">Verify the frozen Build Week proof</h2>
+          <p>
+            Read the exact submitted bundle from this site, bind its full bytes to the published
+            SHA-256, then run every lifecycle and receipt check locally in your browser.
+          </p>
+          <code id="official-bundle-hash">SHA-256 61da4adddf43b820e6c51adb49e2733b38cd2feb8b2e5d86da232e56595097b6</code>
+        </div>
+        <button id="load-official" class="official-load" type="button">
+          <span id="official-load-label">LOAD OFFICIAL FROZEN PROOF</span>
+          <small>One same-origin read. No credentials. No persistence.</small>
+        </button>
+      </section>
+
+      <div class="manual-divider"><span>OR VERIFY A LOCAL COPY</span></div>
+
       <section id="drop-zone" class="drop-zone">
         <input id="bundle-input" type="file" accept="application/json,.json" />
         <label for="bundle-input">
           <span class="drop-kicker">LOAD FROZEN EVIDENCE</span>
           <strong>Drop final-proof-bundle.json</strong>
-          <small>Local-only. Nothing is uploaded or persisted.</small>
+          <small>Your selected file stays local. Nothing is uploaded or persisted.</small>
         </label>
       </section>
 

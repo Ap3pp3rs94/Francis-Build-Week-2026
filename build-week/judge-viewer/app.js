@@ -3,6 +3,8 @@
 const EXPECTED_SCHEMA = "francis.build_week.proof_bundle.v1";
 const EXPECTED_SCOPE = "managed_copies.container_isolation.execute";
 const EXPECTED_OPERATION = "tenant_work_briefing";
+const EXPECTED_OFFICIAL_BUNDLE_SHA256 = "61da4adddf43b820e6c51adb49e2733b38cd2feb8b2e5d86da232e56595097b6";
+const OFFICIAL_BUNDLE_URL = "../proof/final-proof-bundle.json";
 const MAX_FILE_BYTES = 4 * 1024 * 1024;
 
 const byId = (id) => document.getElementById(id);
@@ -100,17 +102,47 @@ async function verify(bundle) {
 function reset() {
   byId("overall-dot").className = "status-dot neutral";
   byId("overall-status").textContent = "NO BUNDLE LOADED";
+  byId("candidate-sha").textContent = "Candidate —";
   byId("failure-panel").hidden = true;
+  byId("failure-message").textContent = "";
   byId("metric-authority").textContent = "—";
   byId("metric-result").textContent = "—";
   byId("metric-replay").textContent = "—";
   byId("metric-containers").textContent = "—";
   stages.forEach((stage) => { stage.className = "stage"; stage.querySelector(".stage-state").textContent = "WAITING"; });
+
+  byId("authority-detail").textContent = "One actor, one scope, one consumable lease.";
+  byId("isolation-detail").textContent = "Fixed identity, no network, non-root, bounded execution.";
+  byId("result-detail").textContent = "Useful output must survive independent recomputation.";
+  byId("cleanup-detail").textContent = "The proof-owned runtime must be absent.";
+  byId("replay-detail").textContent = "Consumed authority must have zero second effect.";
+
+  byId("identity-badge").className = "badge neutral";
+  byId("identity-badge").textContent = "UNVERIFIED";
+  byId("host-pid").textContent = "—";
+  byId("namespace-pid").textContent = "—";
+  byId("parent-pid").textContent = "—";
+  byId("image-id").textContent = "—";
+
+  byId("receipt-badge").className = "badge neutral";
+  byId("receipt-badge").textContent = "0 / 0";
+  const empty = document.createElement("p");
+  empty.className = "empty";
+  empty.textContent = "No receipt bytes loaded.";
+  byId("receipt-list").replaceChildren(empty);
+
+  const limitation = document.createElement("li");
+  limitation.textContent = "No bundle loaded. No success state is being simulated.";
+  byId("limitations").replaceChildren(limitation);
+
+  byId("load-official").className = "official-load";
+  byId("load-official").removeAttribute("aria-busy");
+  byId("official-load-label").textContent = "LOAD OFFICIAL FROZEN PROOF";
 }
 
-function render(data) {
+function render(data, source = {}) {
   byId("overall-dot").className = "status-dot success";
-  byId("overall-status").textContent = "VERIFIED BUNDLE";
+  byId("overall-status").textContent = source.official ? "OFFICIAL PROOF VERIFIED" : "BUNDLE INTERNALLY VERIFIED";
   byId("candidate-sha").textContent = `Candidate ${data.candidate.head_sha.slice(0, 12)}`;
   byId("metric-authority").textContent = "ONE RUN";
   byId("metric-result").textContent = data.run.useful_output;
@@ -156,30 +188,74 @@ function render(data) {
     item.textContent = value;
     return item;
   }));
+
+  if (source.official) {
+    byId("load-official").className = "official-load verified";
+    byId("official-load-label").textContent = "OFFICIAL PROOF VERIFIED";
+  }
 }
 
-function fail(message) {
+function fail(message, official = false) {
   reset();
   byId("overall-dot").className = "status-dot failure";
   byId("overall-status").textContent = "BUNDLE REJECTED";
   byId("failure-panel").hidden = false;
   byId("failure-message").textContent = message;
+  if (official) {
+    byId("load-official").className = "official-load rejected";
+    byId("official-load-label").textContent = "OFFICIAL PROOF REJECTED";
+  }
+}
+
+async function loadText(rawText, { official = false } = {}) {
+  reset();
+  if (new TextEncoder().encode(rawText).byteLength > MAX_FILE_BYTES) {
+    return fail(`Bundle exceeds ${MAX_FILE_BYTES} bytes.`, official);
+  }
+  try {
+    const bundleSha256 = await sha256(rawText);
+    if (official && bundleSha256 !== EXPECTED_OFFICIAL_BUNDLE_SHA256) {
+      throw new Error("Official bundle SHA-256 mismatch");
+    }
+    const bundle = JSON.parse(rawText);
+    render(await verify(bundle), { official, bundleSha256 });
+  } catch (error) {
+    fail(error instanceof Error ? error.message : String(error), official);
+  }
 }
 
 async function loadFile(file) {
-  reset();
   if (!file) return;
   if (file.size > MAX_FILE_BYTES) return fail(`Bundle exceeds ${MAX_FILE_BYTES} bytes.`);
+  await loadText(await file.text());
+}
+
+async function loadOfficial() {
+  reset();
+  const button = byId("load-official");
+  button.className = "official-load loading";
+  button.setAttribute("aria-busy", "true");
+  byId("official-load-label").textContent = "READING EXACT BUNDLE…";
   try {
-    const bundle = JSON.parse(await file.text());
-    render(await verify(bundle));
+    const response = await fetch(OFFICIAL_BUNDLE_URL, {
+      cache: "no-store",
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+    });
+    if (!response.ok) throw new Error(`Official bundle request failed with HTTP ${response.status}`);
+    const length = Number(response.headers.get("content-length") || 0);
+    if (length > MAX_FILE_BYTES) throw new Error(`Bundle exceeds ${MAX_FILE_BYTES} bytes.`);
+    await loadText(await response.text(), { official: true });
   } catch (error) {
-    fail(error instanceof Error ? error.message : String(error));
+    fail(error instanceof Error ? error.message : String(error), true);
+  } finally {
+    button.removeAttribute("aria-busy");
   }
 }
 
 const input = byId("bundle-input");
 const dropZone = byId("drop-zone");
+byId("load-official").addEventListener("click", loadOfficial);
 input.addEventListener("change", () => loadFile(input.files?.[0]));
 for (const eventName of ["dragenter", "dragover"]) {
   dropZone.addEventListener(eventName, (event) => { event.preventDefault(); dropZone.classList.add("dragging"); });

@@ -319,6 +319,9 @@ docker-compose.local.yaml
 *.pid
 *.sock
 
+# Local browser-validation snapshots
+/.playwright-cli/
+
 # Unreal Grounded Presence local build and runtime outputs
 /apps/unreal_presence/Binaries/
 /apps/unreal_presence/DerivedDataCache/

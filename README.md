@@ -19,9 +19,19 @@ and the Build Week judges receive the separate, narrow
 
 **AI agents can act. Francis makes them prove they were allowed.**
 
-Start with [BUILD_WEEK.md](BUILD_WEEK.md). It separates pre-existing Francis from
-the event-window extension, explains how Codex and GPT-5.6 were used, and routes
-to the dependency-free proof verifier and Execution Flight Recorder.
+1. [Open the one-click Execution Flight Recorder](https://ap3pp3rs94.github.io/Francis-Build-Week-2026/judge-viewer/).
+2. Select **LOAD OFFICIAL FROZEN PROOF**.
+3. Watch the [2:29 demo](https://youtu.be/nhlO5QBUh5w), then use
+   [BUILD_WEEK.md](BUILD_WEEK.md) for the implementation and evidence map.
+
+The hosted viewer reads one same-origin JSON artifact without credentials,
+requires its exact published SHA-256, and recomputes every lifecycle and receipt
+check locally in the browser before showing a passing state.
+
+![Execution Flight Recorder with the official proof verified](build-week/assets/francis-flight-recorder-proof.png)
+
+[BUILD_WEEK.md](BUILD_WEEK.md) separates pre-existing Francis from the
+event-window extension and explains how Codex and GPT-5.6 were used.
 
 The hero proof is deliberately narrow:
 

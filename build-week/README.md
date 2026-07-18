@@ -10,9 +10,12 @@ Start at [`../BUILD_WEEK.md`](../BUILD_WEEK.md).
 
 - `SUBMISSION.md` — Devpost narrative draft
 - `BUILD_WEEK_DELTA.md` — pre-event baseline and event-window extension evidence
-- `assets/` — generated Build Week key visual and thumbnail
+- `assets/` — generated key visual, thumbnail, and actual verified judge-view capture
 - `judge-viewer/` — dependency-free CLI verifier and Execution Flight Recorder
-- `proof/` — reserved for the final real exported proof bundle
+- `proof/` — final real exported proof bundle
 
-There is intentionally no sample green proof bundle. Test fixtures are temporary
+The hosted judge experience is available at
+<https://ap3pp3rs94.github.io/Francis-Build-Week-2026/judge-viewer/>. It binds the
+exact official bundle bytes to the published SHA-256 before showing a passing
+state. There is intentionally no sample green bundle; test fixtures are temporary
 and never presented as runtime evidence.
