@@ -1,8 +1,9 @@
-# Build Week evaluation permission — draft
+# Build Week evaluation permission
 
-> **Not yet operative. Austin Peppers must explicitly approve adoption before
-> this repository is shared with judges. This draft is not an open-source
-> license and does not alter the general Francis Proprietary License.**
+> **Effective for OpenAI Build Week 2026 evaluation. This is not an open-source
+> license. Public repository visibility does not expand the evaluators, purpose,
+> duration, or rights granted below and does not otherwise alter the Francis
+> Proprietary License.**
 
 Copyright (c) 2026 Austin Peppers. All rights reserved.
 
@@ -10,13 +11,13 @@ Subject to the terms below, Austin Peppers grants OpenAI, Devpost, the OpenAI
 Build Week judges, and their employees or contractors who require access for
 competition administration or judging a limited, non-exclusive, non-transferable,
 non-sublicensable, royalty-free permission to download, reproduce, install,
-execute, and internally display this private Francis submission solely for
-OpenAI Build Week 2026 evaluation.
+execute, and internally display this publicly accessible Francis submission
+solely for OpenAI Build Week 2026 evaluation.
 
 ## Permitted evaluation
 
-The Evaluators may privately test the submitted code, documentation, synthetic
-sample data, frozen proof bundle, and documented judge path at no charge through
+The Evaluators may test the submitted code, documentation, synthetic sample
+data, frozen proof bundle, and documented judge path at no charge through
 the conclusion of the competition's judging and administration period. Temporary
 technical copies reasonably necessary for testing and archival copies required
 by competition rules, security, law, or ordinary recordkeeping are permitted.
@@ -50,11 +51,9 @@ excluded.
 
 ## Conflict and duration
 
-For the named Evaluators and permitted evaluation purpose, an adopted version of
-this permission controls over conflicting no-use language in the Francis
-Proprietary License. All other rights remain reserved. The permission ends 30
+For the named Evaluators and permitted evaluation purpose, this permission
+controls over conflicting no-use language in the Francis Proprietary License.
+All other rights remain reserved. The permission ends 30
 days after the final judging, appeal, or administration period concludes;
 archival copies retained afterward may not be executed or otherwise used except
 where required by law or competition recordkeeping.
-
-This is a practical drafting aid, not legal advice.

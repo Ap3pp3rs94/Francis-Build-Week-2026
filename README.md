@@ -2,11 +2,16 @@
 
 > **OpenAI Build Week 2026 judge repository**
 >
-> This private repository is a clean, full-history copy of Francis at submitted
+> This public evaluation repository is a clean, full-history copy of Francis at submitted
 > candidate `fe987d85d2cbac84495b9b7ef023c59785d53313`. It preserves the real
 > architecture, roadmap, completion ledger, runtime, UI, tests, and development
 > history. The event entry is one bounded new vertical inside that larger system:
 > governed local execution for AI agents.
+
+Public visibility does not make Francis open source. Original Francis materials
+remain governed by the [Francis Proprietary License](LICENSE); OpenAI, Devpost,
+and the Build Week judges receive the separate, narrow
+[Build Week evaluation permission](BUILD_WEEK_EVALUATION_LICENSE.md).
 
 [![OpenAI Build Week 2026](build-week/assets/francis-build-week-thumbnail.png)](BUILD_WEEK.md)
 
@@ -25,7 +30,7 @@ The hero proof is deliberately narrow:
 The rest of this README remains the full Francis orientation. The Build Week
 entry does not redefine or pretend to complete the wider roadmap.
 
-[![CI](https://github.com/Ap3pp3rs94/Francis/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Ap3pp3rs94/Francis/actions/workflows/ci.yml)
+[![CI](https://github.com/Ap3pp3rs94/Francis-Build-Week-2026/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Ap3pp3rs94/Francis-Build-Week-2026/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.12%20%7C%203.13-blue)
 ![Build Posture](https://img.shields.io/badge/build-ledger--grounded-orange)
 ![Local First](https://img.shields.io/badge/posture-local--first-brightgreen)

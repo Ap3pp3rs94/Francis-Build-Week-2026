@@ -198,7 +198,7 @@ They do not require rebuilding the Docker image or running privileged actions.
 - [Build Week delta](build-week/BUILD_WEEK_DELTA.md)
 - [Verifier/viewer README](build-week/judge-viewer/README.md)
 - [Proof-bundle schema](build-week/judge-viewer/proof_bundle.schema.json)
-- [Evaluation permission draft](BUILD_WEEK_EVALUATION_LICENSE_DRAFT.md)
+- [Build Week evaluation permission](BUILD_WEEK_EVALUATION_LICENSE.md)
 
 ## Contributor disclosure
 
