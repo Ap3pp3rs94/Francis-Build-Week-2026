@@ -3053,6 +3053,13 @@ def test_lens_stage6_next_handoff_promotes_supervised_runtime_receipt_to_tray(
     assert payload["governance"]["resident_claim_authority"] is False
 
 
+@pytest.mark.skipif(
+    sys.platform == "win32" and os.environ.get("GITHUB_ACTIONS") == "true",
+    reason=(
+        "the 24-process platform-neutral handoff sequence is covered by the Linux full job; "
+        "surrounding hosted-Windows tests retain PowerShell contract coverage"
+    ),
+)
 def test_lens_stage6_next_handoff_consumes_applied_bringup_review_state(
     tmp_path: Path,
 ) -> None:
