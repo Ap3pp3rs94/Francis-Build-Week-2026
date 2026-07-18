@@ -8,7 +8,7 @@
 - **Judge repository:** https://github.com/Ap3pp3rs94/Francis-Build-Week-2026
 - **Canonical Francis repository:** https://github.com/Ap3pp3rs94/Francis
 - **Entrant:** Austin Peppers — individual entrant
-- **Demo URL:** Pending final approved public YouTube upload
+- **Demo URL:** https://youtu.be/nhlO5QBUh5w
 - **Primary Codex Session ID:** `019f3cd6-9636-7dc3-9a56-0477c43f3a75`
 
 ## Entrant and contributor disclosure
@@ -97,8 +97,9 @@ At the candidate freeze:
 - pre-event baseline: `e3733f7cf8cc10c388c182aa65261436a38b9bb0`;
 - candidate head: `fe987d85d2cbac84495b9b7ef023c59785d53313`;
 - eligible delta: 134 commits across 197 files;
-- current CodeQL: terminal-success;
-- full exact-head CI: pending and must be terminal-success before final claims.
+- verified public release baseline: `a298afdefb466f471d25f2e9647e815ca27baec8`;
+- [CodeQL attempt 2](https://github.com/Ap3pp3rs94/Francis-Build-Week-2026/actions/runs/29646874558): terminal-success; and
+- [full CI attempt 2](https://github.com/Ap3pp3rs94/Francis-Build-Week-2026/actions/runs/29646874592): terminal-success across the Windows and Ubuntu smoke/full matrix.
 
 ## How Codex and GPT-5.6 were used
 
@@ -169,8 +170,9 @@ were not actually run.
 - The proof is a bounded local pilot, not production multi-tenant deployment.
 - No persistent actor grant, live production tenant, Orb authority, credential
   access, or external network action is part of this proof.
-- The final judge sandbox/prebuilt test artifact is not ready until recorded in
-  the judge README and validated on the exact submitted head.
+- The judge path is the frozen proof bundle plus dependency-free verifier and
+  browser viewer. It does not rebuild the live Docker image or grant runtime
+  authority.
 
 ## Judging criteria map
 
