@@ -21,7 +21,7 @@ and the Build Week judges receive the separate, narrow
 
 1. [Open the one-click Execution Flight Recorder](https://ap3pp3rs94.github.io/Francis-Build-Week-2026/judge-viewer/).
 2. Select **LOAD OFFICIAL FROZEN PROOF**.
-3. Watch the [2:29 demo](https://youtu.be/2Zgmvlfr5KY), then use
+3. Watch the [final demo](https://youtu.be/CsoMAH6bs8I), then use
    [BUILD_WEEK.md](BUILD_WEEK.md) for the implementation and evidence map.
 
 The hosted viewer reads one same-origin JSON artifact without credentials,
