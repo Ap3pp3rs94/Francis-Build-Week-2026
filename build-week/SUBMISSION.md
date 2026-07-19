@@ -8,8 +8,9 @@
 - **Judge repository:** https://github.com/Ap3pp3rs94/Francis-Build-Week-2026
 - **Canonical Francis repository:** https://github.com/Ap3pp3rs94/Francis
 - **Entrant:** Austin Peppers — individual entrant
-- **Demo URL:** https://youtu.be/HuqlGix-tY4
+- **4K demo URL:** https://youtu.be/fIhdQmG2h8g
 - **Interactive proof:** https://ap3pp3rs94.github.io/Francis-Build-Week-2026/judge-viewer/
+- **Judge scorecard:** https://github.com/Ap3pp3rs94/Francis-Build-Week-2026/blob/main/build-week/JUDGE_SCORECARD.md
 - **Primary Codex Session ID:** `019f3cd6-9636-7dc3-9a56-0477c43f3a75`
 
 ## Entrant and contributor disclosure
@@ -65,6 +66,14 @@ vertical proves a governed local execution lifecycle:
 The visual proof is deliberately simple:
 
 > useful result -> replay denied -> zero container -> receipt survives
+
+Without Francis, a capable agent may retain authority longer than the task that
+justified it. Francis makes that authority exact, consumable, and provably gone.
+
+The public viewer also includes an adversarial challenge: after the exact
+official bundle verifies, the same verifier must reject altered receipt bytes,
+reusable authority, and a hidden leftover container. These are temporary
+in-memory copies, not new runtime evidence.
 
 ## Why it is different
 

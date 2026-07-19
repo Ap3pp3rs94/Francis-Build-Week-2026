@@ -19,12 +19,15 @@ and the Build Week judges receive the separate, narrow
 
 **One permission. One execution. No replay.**
 
-1. Watch the 2:30 [final demo](https://youtu.be/HuqlGix-tY4).
+1. Watch the 2:30 [4K final demo](https://youtu.be/fIhdQmG2h8g).
 2. Open the [Execution Flight Recorder](https://ap3pp3rs94.github.io/Francis-Build-Week-2026/judge-viewer/)
    and select **LOAD OFFICIAL FROZEN PROOF**.
 3. Confirm `ONE RUN`, useful result `pilot-001`, replay `DENIED`, containers
-   left `0`, and five matching receipt hashes. Then use
-   [BUILD_WEEK.md](BUILD_WEEK.md) for the implementation and evidence map.
+   left `0`, and five matching receipt hashes.
+4. Select **RUN 3 ATTACKS AGAINST THIS PROOF** and watch the same verifier
+   reject altered receipt bytes, reusable authority, and false cleanup. Then use
+   the [judge scorecard](build-week/JUDGE_SCORECARD.md) for the four-criterion
+   evidence map.
 
 The hosted viewer reads one same-origin JSON artifact without credentials,
 requires its exact published SHA-256, and recomputes every lifecycle and receipt
@@ -38,6 +41,9 @@ event-window extension and explains how Codex and GPT-5.6 were used.
 The hero proof is deliberately narrow:
 
 > useful work -> replay denied -> container gone -> receipt remains
+
+Without Francis, a capable agent may retain authority longer than the task that
+justified it. Francis makes that authority exact, consumable, and provably gone.
 
 Two governed loops make that proof possible:
 

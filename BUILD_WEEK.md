@@ -5,8 +5,9 @@
 - **Entrant:** Austin Peppers — individual entrant
 - **Track:** Developer Tools
 - **Tagline:** AI agents can act. Francis makes them prove they were allowed.
-- **Demo video:** [Francis: One Permission. One Execution. No Replay.](https://youtu.be/HuqlGix-tY4)
+- **4K demo video:** [Francis: One Permission. One Execution. No Replay.](https://youtu.be/fIhdQmG2h8g)
 - **One-click proof:** [Execution Flight Recorder](https://ap3pp3rs94.github.io/Francis-Build-Week-2026/judge-viewer/)
+- **Four-criterion evidence map:** [Judge scorecard](build-week/JUDGE_SCORECARD.md)
 - **Primary Codex Session ID:** `019f3cd6-9636-7dc3-9a56-0477c43f3a75`
 - **Pre-event baseline:** `e3733f7cf8cc10c388c182aa65261436a38b9bb0`
 - **Candidate freeze:** `fe987d85d2cbac84495b9b7ef023c59785d53313`
@@ -42,6 +43,14 @@ LEASE REPLAY -> API PERMISSION DENIED
 The memorable result is:
 
 > **USEFUL WORK -> REPLAY DENIED -> CONTAINER GONE -> RECEIPT REMAINS**
+
+Without Francis, a capable agent may retain authority longer than the task that
+justified it. Francis makes that authority exact, consumable, and provably gone.
+
+After the official bundle verifies, the viewer offers a real adversarial
+challenge. It derives three in-memory copies and requires the same verifier to
+reject altered receipt bytes, reusable authority, and false cleanup. The
+official evidence remains unchanged; the challenge creates no runtime claim.
 
 ![Official proof verified in the Execution Flight Recorder](build-week/assets/francis-flight-recorder-proof.png)
 

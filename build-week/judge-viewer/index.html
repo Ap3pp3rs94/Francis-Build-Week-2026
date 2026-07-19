@@ -64,6 +64,39 @@
         <article><span>Containers left</span><strong id="metric-containers">—</strong></article>
       </section>
 
+      <section id="challenge-panel" class="challenge-panel" aria-labelledby="challenge-heading">
+        <div class="challenge-copy">
+          <span class="drop-kicker">ADVERSARIAL CHECK</span>
+          <h2 id="challenge-heading">Try to make Francis lie</h2>
+          <p>
+            First verify the exact official bundle. Then derive three temporary, in-memory attack
+            copies and run them through the same verifier. Nothing is uploaded, persisted, or
+            presented as new runtime evidence.
+          </p>
+        </div>
+        <button id="run-challenge" class="challenge-button" type="button" disabled>
+          <span id="challenge-button-label">VERIFY OFFICIAL PROOF FIRST</span>
+          <small>Alter evidence, weaken authority, and falsify cleanup.</small>
+        </button>
+        <ol class="attack-list" aria-label="Adversarial proof checks">
+          <li id="challenge-receipt" class="attack waiting">
+            <span>01</span>
+            <div><strong>Alter receipt bytes</strong><small>WAITING</small></div>
+          </li>
+          <li id="challenge-replay" class="attack waiting">
+            <span>02</span>
+            <div><strong>Make authority reusable</strong><small>WAITING</small></div>
+          </li>
+          <li id="challenge-cleanup" class="attack waiting">
+            <span>03</span>
+            <div><strong>Hide a leftover container</strong><small>WAITING</small></div>
+          </li>
+        </ol>
+        <p id="challenge-summary" class="challenge-summary" aria-live="polite">
+          Challenge locked until the official proof is verified.
+        </p>
+      </section>
+
       <section class="timeline" aria-label="Execution lifecycle">
         <article class="stage" data-stage="authority">
           <span class="stage-index">01</span>
@@ -106,6 +139,22 @@
       <section class="panel limitations-panel">
         <div class="panel-heading"><div><span class="panel-kicker">TRUTH BOUNDARY</span><h2>What this proof does not claim</h2></div></div>
         <ul id="limitations"><li>No bundle loaded. No success state is being simulated.</li></ul>
+      </section>
+
+      <section class="scorecard" aria-labelledby="scorecard-heading">
+        <div class="scorecard-heading">
+          <div>
+            <span class="drop-kicker">OFFICIAL CRITERIA</span>
+            <h2 id="scorecard-heading">Evidence, not adjectives</h2>
+          </div>
+          <a href="../JUDGE_SCORECARD.md">OPEN FULL JUDGE SCORECARD</a>
+        </div>
+        <div class="scorecard-grid">
+          <article><span>01</span><h3>Technological implementation</h3><p>Exact authority, real Docker isolation, cross-namespace identity, independent recomputation, and immutable receipts.</p></article>
+          <article><span>02</span><h3>Design</h3><p>Permission, execution, denial, cleanup, and uncertainty remain visible instead of collapsing into one success signal.</p></article>
+          <article><span>03</span><h3>Potential impact</h3><p>A technical founder can grant one bounded task around sensitive local work and prove that the authority is gone afterward.</p></article>
+          <article><span>04</span><h3>Quality of idea</h3><p>Proposal is not permission. Useful agents need consumable authority and evidence that survives the runtime.</p></article>
+        </div>
       </section>
 
       <section id="failure-panel" class="failure-panel" hidden>

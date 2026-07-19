@@ -17,6 +17,11 @@ same-origin read of `proof/final-proof-bundle.json`, requires the exact publishe
 bundle SHA-256, and then runs the lifecycle and receipt checks in the browser.
 No proof state is written or persisted.
 
+After the official proof verifies, select **RUN 3 ATTACKS AGAINST THIS PROOF**.
+The viewer derives three temporary copies in memory and confirms that the same
+verifier rejects altered receipt bytes, reusable authority, and a hidden
+leftover container. The verified official bundle remains unchanged.
+
 ## Run locally
 
 From the judge repository root:
@@ -34,6 +39,10 @@ bundle bytes match SHA-256
 `61da4adddf43b820e6c51adb49e2733b38cd2feb8b2e5d86da232e56595097b6`
 and every verifier check passes. Manual bundles remain explicitly source
 unverified even when they pass internal structure and receipt checks.
+
+The compact four-criterion map in the viewer links to
+[`JUDGE_SCORECARD.md`](../JUDGE_SCORECARD.md) for exact implementation, design,
+impact, idea-quality, eligibility, and limitation evidence.
 
 ## Command-line verification
 

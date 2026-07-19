@@ -9,6 +9,7 @@ const MAX_FILE_BYTES = 4 * 1024 * 1024;
 
 const byId = (id) => document.getElementById(id);
 const stages = [...document.querySelectorAll(".stage")];
+let officialBundleForChallenge = null;
 
 function exactKeys(value, expected, label) {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error(`${label} must be an object`);
@@ -100,6 +101,7 @@ async function verify(bundle) {
 }
 
 function reset() {
+  officialBundleForChallenge = null;
   byId("overall-dot").className = "status-dot neutral";
   byId("overall-status").textContent = "NO BUNDLE LOADED";
   byId("candidate-sha").textContent = "Candidate —";
@@ -138,6 +140,101 @@ function reset() {
   byId("load-official").className = "official-load";
   byId("load-official").removeAttribute("aria-busy");
   byId("official-load-label").textContent = "LOAD OFFICIAL FROZEN PROOF";
+  resetChallenge();
+}
+
+function resetChallenge() {
+  const panel = byId("challenge-panel");
+  panel.className = "challenge-panel";
+  const button = byId("run-challenge");
+  button.disabled = true;
+  button.removeAttribute("aria-busy");
+  byId("challenge-button-label").textContent = "VERIFY OFFICIAL PROOF FIRST";
+  for (const id of ["receipt", "replay", "cleanup"]) {
+    const attack = byId(`challenge-${id}`);
+    attack.className = "attack waiting";
+    attack.querySelector("small").textContent = "WAITING";
+  }
+  byId("challenge-summary").textContent = "Challenge locked until the official proof is verified.";
+}
+
+function unlockChallenge(bundle) {
+  officialBundleForChallenge = bundle;
+  const button = byId("run-challenge");
+  button.disabled = false;
+  byId("challenge-button-label").textContent = "RUN 3 ATTACKS AGAINST THIS PROOF";
+  byId("challenge-summary").textContent = "Ready. Every attack must fail closed for this challenge to pass.";
+}
+
+function updateAttack(id, state, message) {
+  const attack = byId(`challenge-${id}`);
+  attack.className = `attack ${state}`;
+  attack.querySelector("small").textContent = message;
+}
+
+function cloneOfficialBundle() {
+  return JSON.parse(JSON.stringify(officialBundleForChallenge));
+}
+
+async function runChallenge() {
+  if (!officialBundleForChallenge) return;
+  const panel = byId("challenge-panel");
+  const button = byId("run-challenge");
+  panel.className = "challenge-panel running";
+  button.disabled = true;
+  button.setAttribute("aria-busy", "true");
+  byId("challenge-button-label").textContent = "ATTACKING VERIFIED COPY…";
+  byId("challenge-summary").textContent = "Three derived copies are being tested in memory.";
+
+  const attacks = [
+    {
+      id: "receipt",
+      expected: "receipt SHA-256 mismatch",
+      mutate(candidate) { candidate.receipts[0].content_json += " "; },
+    },
+    {
+      id: "replay",
+      expected: "authority.replay.ok must be false",
+      mutate(candidate) { candidate.authority.replay.ok = true; },
+    },
+    {
+      id: "cleanup",
+      expected: "containers_remaining must equal 0",
+      mutate(candidate) { candidate.isolation.containers_remaining = 1; },
+    },
+  ];
+
+  const unexpected = [];
+  for (const attack of attacks) {
+    updateAttack(attack.id, "running", "TESTING");
+    const candidate = cloneOfficialBundle();
+    attack.mutate(candidate);
+    try {
+      await verify(candidate);
+      unexpected.push(`${attack.id}: verifier accepted weakened evidence`);
+      updateAttack(attack.id, "failed", "NOT REJECTED");
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      if (message.includes(attack.expected)) {
+        updateAttack(attack.id, "rejected", "REJECTED");
+      } else {
+        unexpected.push(`${attack.id}: unexpected rejection: ${message}`);
+        updateAttack(attack.id, "failed", "WRONG FAILURE");
+      }
+    }
+  }
+
+  button.disabled = false;
+  button.removeAttribute("aria-busy");
+  if (unexpected.length) {
+    panel.className = "challenge-panel failed";
+    byId("challenge-button-label").textContent = "CHALLENGE FAILED — RUN AGAIN";
+    byId("challenge-summary").textContent = unexpected.join(" | ");
+    return;
+  }
+  panel.className = "challenge-panel passed";
+  byId("challenge-button-label").textContent = "CHALLENGE PASSED — RUN AGAIN";
+  byId("challenge-summary").textContent = "3 / 3 ATTACKS REJECTED. The verified proof remained unchanged.";
 }
 
 function render(data, source = {}) {
@@ -219,6 +316,7 @@ async function loadText(rawText, { official = false } = {}) {
     }
     const bundle = JSON.parse(rawText);
     render(await verify(bundle), { official, bundleSha256 });
+    if (official) unlockChallenge(bundle);
   } catch (error) {
     fail(error instanceof Error ? error.message : String(error), official);
   }
@@ -256,6 +354,7 @@ async function loadOfficial() {
 const input = byId("bundle-input");
 const dropZone = byId("drop-zone");
 byId("load-official").addEventListener("click", loadOfficial);
+byId("run-challenge").addEventListener("click", runChallenge);
 input.addEventListener("change", () => loadFile(input.files?.[0]));
 for (const eventName of ["dragenter", "dragover"]) {
   dropZone.addEventListener(eventName, (event) => { event.preventDefault(); dropZone.classList.add("dragging"); });

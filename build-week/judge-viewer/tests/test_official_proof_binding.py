@@ -47,6 +47,39 @@ def test_official_loader_controls_are_present_without_embedded_success_state() -
     assert "pilot-001" not in index
 
 
+def test_adversarial_challenge_is_locked_to_the_verified_official_bundle() -> None:
+    parser = _IdCollector()
+    index = INDEX_PATH.read_text(encoding="utf-8")
+    parser.feed(index)
+    assert {
+        "challenge-panel",
+        "run-challenge",
+        "challenge-button-label",
+        "challenge-receipt",
+        "challenge-replay",
+        "challenge-cleanup",
+        "challenge-summary",
+    } <= parser.ids
+    assert 'id="run-challenge" class="challenge-button" type="button" disabled' in index
+
+    app = APP_PATH.read_text(encoding="utf-8")
+    assert "if (official) unlockChallenge(bundle);" in app
+    assert "if (!officialBundleForChallenge) return;" in app
+    assert "await verify(candidate);" in app
+    assert 'candidate.receipts[0].content_json += " ";' in app
+    assert "candidate.authority.replay.ok = true;" in app
+    assert "candidate.isolation.containers_remaining = 1;" in app
+
+
+def test_scorecard_maps_all_four_official_criteria() -> None:
+    index = INDEX_PATH.read_text(encoding="utf-8")
+    assert "Technological implementation" in index
+    assert "Design" in index
+    assert "Potential impact" in index
+    assert "Quality of idea" in index
+    assert 'href="../JUDGE_SCORECARD.md"' in index
+
+
 def test_hidden_failure_panel_has_an_explicit_css_guard() -> None:
     styles = (VIEWER_ROOT / "styles.css").read_text(encoding="utf-8")
     assert ".failure-panel[hidden] { display: none; }" in styles
