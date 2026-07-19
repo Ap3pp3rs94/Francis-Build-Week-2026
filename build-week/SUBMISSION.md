@@ -8,7 +8,7 @@
 - **Judge repository:** https://github.com/Ap3pp3rs94/Francis-Build-Week-2026
 - **Canonical Francis repository:** https://github.com/Ap3pp3rs94/Francis
 - **Entrant:** Austin Peppers — individual entrant
-- **Demo URL:** https://youtu.be/nhlO5QBUh5w
+- **Demo URL:** https://youtu.be/2Zgmvlfr5KY
 - **Interactive proof:** https://ap3pp3rs94.github.io/Francis-Build-Week-2026/judge-viewer/
 - **Primary Codex Session ID:** `019f3cd6-9636-7dc3-9a56-0477c43f3a75`
 

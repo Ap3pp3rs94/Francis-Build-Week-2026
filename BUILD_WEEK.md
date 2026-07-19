@@ -5,7 +5,7 @@
 - **Entrant:** Austin Peppers — individual entrant
 - **Track:** Developer Tools
 - **Tagline:** AI agents can act. Francis makes them prove they were allowed.
-- **Demo video:** [Francis: Run Once. Prove Everything.](https://youtu.be/nhlO5QBUh5w)
+- **Demo video:** [Francis: Run Once. Prove Everything.](https://youtu.be/2Zgmvlfr5KY)
 - **One-click proof:** [Execution Flight Recorder](https://ap3pp3rs94.github.io/Francis-Build-Week-2026/judge-viewer/)
 - **Primary Codex Session ID:** `019f3cd6-9636-7dc3-9a56-0477c43f3a75`
 - **Pre-event baseline:** `e3733f7cf8cc10c388c182aa65261436a38b9bb0`
