@@ -105,9 +105,13 @@ At the candidate freeze:
 ## How Codex and GPT-5.6 were used
 
 Codex was the engineering control surface for the majority of the Build Week
-extension. GPT-5.6 powered the primary ATLAS build task and named review lanes
-used to inspect contracts, implement bounded slices, run tests, diagnose real
-Docker failures, and challenge claims before promotion.
+extension. ATLAS is Austin Peppers's founder-built Codex control surface: a
+continuity and review layer for coordinating bounded build tasks, recording
+exact-head validation, and challenging claims before promotion. It is not a
+second model and does not become Francis runtime authority. GPT-5.6 powered the
+primary ATLAS build task and named review lanes used to inspect contracts,
+implement bounded slices, run tests, diagnose real Docker failures, and
+challenge claims before promotion.
 
 The strongest examples were not one-shot code generation:
 
