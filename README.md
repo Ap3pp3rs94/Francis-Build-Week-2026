@@ -15,13 +15,15 @@ and the Build Week judges receive the separate, narrow
 
 [![OpenAI Build Week 2026](build-week/assets/francis-build-week-thumbnail.png)](BUILD_WEEK.md)
 
-## Build Week judge path
+## Judge Francis in three minutes
 
-**AI agents can act. Francis makes them prove they were allowed.**
+**One permission. One execution. No replay.**
 
-1. [Open the one-click Execution Flight Recorder](https://ap3pp3rs94.github.io/Francis-Build-Week-2026/judge-viewer/).
-2. Select **LOAD OFFICIAL FROZEN PROOF**.
-3. Watch the [final demo](https://youtu.be/CsoMAH6bs8I), then use
+1. Watch the 2:30 [final demo](https://youtu.be/HuqlGix-tY4).
+2. Open the [Execution Flight Recorder](https://ap3pp3rs94.github.io/Francis-Build-Week-2026/judge-viewer/)
+   and select **LOAD OFFICIAL FROZEN PROOF**.
+3. Confirm `ONE RUN`, useful result `pilot-001`, replay `DENIED`, containers
+   left `0`, and five matching receipt hashes. Then use
    [BUILD_WEEK.md](BUILD_WEEK.md) for the implementation and evidence map.
 
 The hosted viewer reads one same-origin JSON artifact without credentials,
@@ -36,6 +38,25 @@ event-window extension and explains how Codex and GPT-5.6 were used.
 The hero proof is deliberately narrow:
 
 > useful work -> replay denied -> container gone -> receipt remains
+
+Two governed loops make that proof possible:
+
+- **Product loop:** proposal -> one-run authority -> isolated execution ->
+  independent verification -> cleanup -> receipt -> replay denial.
+- **Build loop:** roadmap -> named Codex sessions -> bounded implementation and
+  independent review -> exact-head validation -> completion ledger -> next
+  roadmap slice.
+
+ATLAS is Austin Peppers's primary named Codex build session. The other names
+identify replaceable implementation, review, and verification roles. Continuity
+does not depend on one model staying alive: the roadmap and completion ledger
+preserve validated progress, evidence, blockers, and handoffs. These build-time
+roles never become Francis runtime authority.
+
+The continuity claim is inspectable in the repository: see the
+[ATLAS context lifecycle](docs/operations/control_room/PROTOCOL.md#atlas-context-lifecycle),
+the [Control Room decision record](docs/operations/control_room/DECISIONS.md),
+and the append-only [completion ledger](docs/operations/COMPLETION_LEDGER.md).
 
 The rest of this README remains the full Francis orientation. The Build Week
 entry does not redefine or pretend to complete the wider roadmap.

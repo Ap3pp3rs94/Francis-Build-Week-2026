@@ -8,7 +8,7 @@
 - **Judge repository:** https://github.com/Ap3pp3rs94/Francis-Build-Week-2026
 - **Canonical Francis repository:** https://github.com/Ap3pp3rs94/Francis
 - **Entrant:** Austin Peppers — individual entrant
-- **Demo URL:** https://youtu.be/CsoMAH6bs8I
+- **Demo URL:** https://youtu.be/HuqlGix-tY4
 - **Interactive proof:** https://ap3pp3rs94.github.io/Francis-Build-Week-2026/judge-viewer/
 - **Primary Codex Session ID:** `019f3cd6-9636-7dc3-9a56-0477c43f3a75`
 
@@ -104,14 +104,23 @@ At the candidate freeze:
 
 ## How Codex and GPT-5.6 were used
 
-Codex was the engineering control surface for the majority of the Build Week
-extension. ATLAS is Austin Peppers's founder-built Codex control surface: a
-continuity and review layer for coordinating bounded build tasks, recording
-exact-head validation, and challenging claims before promotion. It is not a
-second model and does not become Francis runtime authority. GPT-5.6 powered the
-primary ATLAS build task and named review lanes used to inspect contracts,
-implement bounded slices, run tests, diagnose real Docker failures, and
-challenge claims before promotion.
+Codex was the primary engineering collaborator for the majority of the Build
+Week extension. Austin assigned stable names to replaceable Codex sessions so
+each bounded role could survive a session ending. ATLAS is the primary named
+Codex build session; other names identify implementation, review, and
+verification lanes. They are not characters, separate products, or independent
+authorities.
+
+The canonical roadmap defines direction. The completion ledger preserves
+validated progress, exact commits, receipts, blockers, and handoffs. If a model
+session is stopped or replaced, its successor resumes from those durable
+artifacts instead of relying on lost private context. ATLAS coordinates that
+roadmap-to-ledger loop, but cannot rewrite ledger truth or grant Francis runtime
+permission.
+
+GPT-5.6 powered the primary ATLAS build task and named review lanes used to
+inspect contracts, implement bounded slices, run tests, diagnose real Docker
+failures, and challenge claims before promotion.
 
 The strongest examples were not one-shot code generation:
 

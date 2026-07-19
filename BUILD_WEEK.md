@@ -5,7 +5,7 @@
 - **Entrant:** Austin Peppers — individual entrant
 - **Track:** Developer Tools
 - **Tagline:** AI agents can act. Francis makes them prove they were allowed.
-- **Demo video:** [Francis: Run Once. Prove Everything.](https://youtu.be/CsoMAH6bs8I)
+- **Demo video:** [Francis: One Permission. One Execution. No Replay.](https://youtu.be/HuqlGix-tY4)
 - **One-click proof:** [Execution Flight Recorder](https://ap3pp3rs94.github.io/Francis-Build-Week-2026/judge-viewer/)
 - **Primary Codex Session ID:** `019f3cd6-9636-7dc3-9a56-0477c43f3a75`
 - **Pre-event baseline:** `e3733f7cf8cc10c388c182aa65261436a38b9bb0`
@@ -88,12 +88,18 @@ commit sequence, measured runtime corrections, and limitations.
 
 ## How Codex and GPT-5.6 were used
 
-Codex was the primary engineering control surface for the Build Week extension.
-ATLAS is Austin Peppers's founder-built Codex control surface: a continuity and
-review layer that coordinates bounded build tasks, records exact-head validation,
-and keeps model suggestions subordinate to the operator. It is not a second
-model and does not become Francis runtime authority. GPT-5.6 powered the ATLAS
-build task and review lanes that:
+Codex was the primary engineering collaborator for the Build Week extension.
+Austin assigned stable names to replaceable Codex sessions so each bounded role
+could survive a session ending. ATLAS is the primary named Codex build session;
+other names identify implementation, review, and verification lanes. They are
+not characters, separate products, or independent authorities.
+
+The canonical roadmap defines direction, while the completion ledger preserves
+validated progress, exact commits, receipts, blockers, and handoffs. A successor
+session resumes from those durable artifacts rather than lost private context.
+ATLAS coordinates the roadmap-to-ledger loop, but cannot rewrite ledger truth or
+become Francis runtime authority. GPT-5.6 powered the ATLAS build task and review
+lanes that:
 
 - reconstructed current repository, runtime, and GitHub truth before mutation;
 - implemented bounded contracts instead of one privileged agent tool call;
@@ -102,6 +108,11 @@ build task and review lanes that:
 - diagnosed Docker's alternate `no-new-privileges` representation; and
 - corrected the category error of comparing a host PID numerically with PID 1
   inside a container namespace.
+
+The underlying continuity protocol is public and inspectable in
+[ATLAS Context Lifecycle](docs/operations/control_room/PROTOCOL.md#atlas-context-lifecycle),
+the [Control Room decision record](docs/operations/control_room/DECISIONS.md),
+and the append-only [completion ledger](docs/operations/COMPLETION_LEDGER.md).
 
 The important design boundary is that GPT-5.6 supplies build and reasoning
 intelligence; it does not become hidden runtime authority. Model output proposes
