@@ -296,10 +296,11 @@ Core code map:
 
 ## Quick Start
 
-From PowerShell:
+Clone the repository, then run the setup from its checkout root:
 
 ```powershell
-cd D:\Francis
+git clone https://github.com/Ap3pp3rs94/Francis-Build-Week-2026.git
+Set-Location .\Francis-Build-Week-2026
 .\scripts\bootstrap.ps1
 .\scripts\francis.ps1 api
 ```
